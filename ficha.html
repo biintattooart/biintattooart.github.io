@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ficha de Anamnese — Para Enviar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f1; --surface:#ffffff; --surface2:#f3ede3; --ink:#1c1915; --ink2:#5c564c; --ink3:#8a8378;
+    --line:#e2d9cb; --accent:#b3401f; --accent-ink:#ffffff; --accent-soft:#fbe9e2;
+    --wa:#1f7a3a; --wa-bg:#e6f4ea; --warn-bg:#fff3d6; --warn-ink:#7a5200; --warn-line:#e8c96a;
+    --danger-bg:#fdecea; --danger-ink:#8f1d12; --radius:14px;
+    --shadow:0 1px 3px rgba(28,25,21,.07),0 8px 24px rgba(28,25,21,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141210; --surface:#1e1b18; --surface2:#29241f; --ink:#ece5d8; --ink2:#b8b0a1; --ink3:#8a8174;
+      --line:#38322b; --accent:#e0683f; --accent-ink:#1c1009; --accent-soft:#3a2118;
+      --wa:#4cc46a; --wa-bg:#17301f; --warn-bg:#332a12; --warn-ink:#f0cd6b; --warn-line:#6b5a1e;
+      --danger-bg:#3a1712; --danger-ink:#ff9a8a; --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 110px}
+  /* Header */
+  .hero{padding:14px 4px 4px}
+  .hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--bg);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+  .hero-badge i{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block}
+  h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:2.35rem;line-height:1.05;margin:10px 0 8px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero p{color:var(--ink2);font-size:1.02rem;margin:0;max-width:52ch}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.83rem;font-weight:600;color:var(--ink2);display:inline-flex;gap:6px;align-items:center}
+  .chip b{color:var(--ink)}
+  .how{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:11px 14px;margin-top:12px;display:flex;gap:12px}
+  .how svg{flex-shrink:0;margin-top:2px}
+  .how p{margin:0;font-size:.92rem;color:var(--ink2)}
+  .how p b{color:var(--ink)}
+  /* Progress */
+  .progress{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:8px 0 8px;margin:8px -4px 2px}
+  .progress-row{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+  .progress-row span:last-child{color:var(--accent)}
+  .bar{height:6px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .35s ease}
+  /* Sections */
+  section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:16px;box-shadow:var(--shadow)}
+  .sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+  .sec-num{width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--bg);font-family:"DM Serif Display",serif;font-size:1.15rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .sec-head h2{margin:0;font-size:1.18rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .sec-head p{margin:3px 0 0;color:var(--ink2);font-size:.9rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label.lbl{font-size:.86rem;font-weight:600;color:var(--ink)}
+  label.lbl small{color:var(--ink3);font-weight:500}
+  .req{color:var(--accent);font-weight:700}
+  input[type="text"],input[type="tel"],input[type="email"],input[type="date"],input[type="number"],select,textarea{
+    width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;
+    padding:11px 12px;font:inherit;font-size:.97rem;outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{resize:vertical;min-height:84px}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  input.invalid,select.invalid,textarea.invalid{border-color:#d43d2a;box-shadow:0 0 0 3px var(--danger-bg)}
+  .hint{font-size:.8rem;color:var(--ink3)}
+  .error-msg{font-size:.82rem;color:var(--danger-ink);background:var(--danger-bg);border-radius:8px;padding:8px 10px;display:none}
+  .error-msg.show{display:block}
+  /* Sim/Não */
+  .health-q{border-top:1px solid var(--line);padding:14px 0}
+  .health-q:first-of-type{border-top:none;padding-top:2px}
+  .health-q-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .health-q p{margin:0;font-size:.96rem;font-weight:500;flex:1}
+  .health-q p small{display:block;color:var(--ink3);font-weight:400;font-size:.83rem;margin-top:2px}
+  .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;flex-shrink:0}
+  .seg label{cursor:pointer;display:flex;align-items:center;gap:7px;min-height:38px;padding:6px 13px;border-radius:999px;font-size:.88rem;font-weight:700;color:var(--ink2);transition:all .15s}
+  .seg input{width:17px;height:17px;flex-shrink:0;margin:0;accent-color:var(--accent);cursor:pointer}
+  .seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+  .seg label.sim:has(input:checked){background:var(--accent);color:#fff}
+  .seg span{display:inline}
+  .detail{margin-top:10px;display:none}
+  .detail.show{display:block}
+  .alert-box{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:.9rem;display:none}
+  .alert-box.show{display:block}
+  .alert-warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+  /* Consent */
+  .consent-list{display:flex;flex-direction:column;gap:10px}
+  .consent-item{display:flex;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;min-height:52px;align-items:flex-start}
+  .consent-item input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:var(--accent)}
+  .consent-item span{font-size:.92rem;color:var(--ink2)}
+  .consent-item span b{color:var(--ink)}
+  .sig-note{font-size:.82rem;color:var(--ink3);margin-top:6px}
+  /* Bottom bar */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+  .bottombar-inner{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .bottombar .small{font-size:.8rem;color:var(--ink2);line-height:1.3;flex:1}
+  .btn{border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:11px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .1s, opacity .15s;min-height:46px}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink);font-size:1rem;white-space:nowrap}
+  @media (prefers-color-scheme: light){.btn-primary{color:#fff}}
+  .btn-wa{background:var(--wa);color:#fff;font-size:1rem;width:100%}
+  @media (prefers-color-scheme: dark){.btn-wa{color:#0c1a10}}
+  .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line);width:100%}
+  /* Result */
+  #result{display:none}
+  #result.show{display:block}
+  .result-hero{text-align:center;padding:10px 0 4px}
+  .check{width:64px;height:64px;border-radius:50%;background:var(--wa-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .result-hero h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.7rem;margin:0 0 6px}
+  .result-hero p{color:var(--ink2);margin:0 auto;max-width:46ch;font-size:.95rem}
+  .summary-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px;white-space:pre-wrap;word-break:break-word;font-size:.88rem;line-height:1.6;max-height:340px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .result-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .copied{display:none;text-align:center;font-size:.86rem;font-weight:700;color:var(--wa)}
+  .copied.show{display:block}
+  footer{margin-top:26px;text-align:center;color:var(--ink3);font-size:.8rem;padding:0 10px}
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:1.85rem}
+    .bottombar .small{display:none}
+    .btn-primary{width:100%}
+    section{padding:20px 16px}
+    .health-q-top{flex-direction:column}
+    .seg{align-self:flex-start}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="hero-badge"><i></i> Ficha do cliente · Preenchimento online</span>
+    <h1>Ficha de anamnese<br><em>antes da sua tatuagem</em></h1>
+    <p>Preencha com calma e com informações verdadeiras. Suas respostas ajudam o tatuador <b>Biin</b> a preparar sua sessão com segurança — e vão direto pra ele quando você enviar no final.</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ Leva <b>± 3 minutos</b></span>
+      <span class="chip">📋 <b>4 etapas</b> rapidinhas</span>
+      <span class="chip">💬 Envio pelo <b>WhatsApp</b></span>
+    </div>
+    <div class="how">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <p><b>Como funciona:</b> preencha tudo, toque em <b>“Revisar e enviar”</b> e depois em <b>“Enviar pelo WhatsApp”</b>. A ficha já vai montada como mensagem — é só apertar enviar na conversa.</p>
+    </div>
+  </header>
+
+  <div class="progress" aria-hidden="true">
+    <div class="progress-row"><span>Progresso da ficha</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+
+  <form id="form" novalidate>
+
+    <!-- 1 DADOS -->
+    <section id="sec-dados">
+      <div class="sec-head">
+        <div class="sec-num">1</div>
+        <div><h2>Seus dados</h2><p>Pra gente te identificar e entrar em contato se precisar.</p></div>
+      </div>
+      <div class="grid">
+        <div class="field full">
+          <label class="lbl" for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria Silva Santos" required>
+        </div>
+        <div class="field">
+          <label class="lbl" for="nascimento">Data de nascimento <span class="req">*</span></label>
+          <input type="text" id="nascimento" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required>
+          <span class="hint" id="idadeHint"></span>
+        </div>
+        <div class="field">
+          <label class="lbl" for="telefone">WhatsApp / celular <span class="req">*</span></label>
+          <input type="tel" id="telefone" autocomplete="tel" inputmode="tel" placeholder="(51) 99999-9999" required>
+        </div>
+        <div class="field">
+          <label class="lbl" for="email">E-mail</label>
+          <input type="email" id="email" autocomplete="email" placeholder="voce@email.com">
+        </div>
+        <div class="field">
+          <label class="lbl" for="instagram">Instagram <small>(opcional)</small></label>
+          <input type="text" id="instagram" placeholder="@seuusuario">
+        </div>
+        <div class="field full">
+          <label class="lbl" for="endereco">Cidade / bairro onde mora</label>
+          <input type="text" id="endereco" placeholder="Ex.: Porto Alegre — Centro">
+        </div>
+        <div class="field full">
+          <label class="lbl" for="emergencia">Contato de emergência <small>(nome e telefone)</small></label>
+          <input type="text" id="emergencia" placeholder="Ex.: João — (51) 98888-7777">
+        </div>
+      </div>
+      <div class="alert-box alert-warn" id="menorAlert">⚠️ <b>Você é menor de 18 anos.</b> Tatuagem em menor só com autorização e presença do responsável legal no dia da sessão. Avise o tatuador ao enviar a ficha.</div>
+    </section>
+
+    <!-- 2 TATUAGEM -->
+    <section id="sec-tattoo">
+      <div class="sec-head">
+        <div class="sec-num">2</div>
+        <div><h2>Sua tatuagem</h2><p>Conte o que você quer fazer nessa sessão.</p></div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label class="lbl" for="local">Local do corpo <span class="req">*</span></label>
+          <input type="text" id="local" placeholder="Ex.: antebraço esquerdo" required>
+        </div>
+        <div class="field">
+          <label class="lbl" for="tamanho">Tamanho aproximado</label>
+          <input type="text" id="tamanho" placeholder="Ex.: 10 × 7 cm">
+        </div>
+        <div class="field">
+          <label class="lbl" for="estilo">Estilo</label>
+          <select id="estilo">
+            <option value="">Selecione…</option>
+            <option>Fineline / traço fino</option>
+            <option>Blackwork</option>
+            <option>Old school / tradicional</option>
+            <option>Realismo</option>
+            <option>Geométrico / pontilhismo</option>
+            <option>Aquarela</option>
+            <option>Lettering / escrita</option>
+            <option>Cobertura (cover-up)</option>
+            <option>Outro / ainda não sei</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="primeira">É sua primeira tatuagem?</label>
+          <select id="primeira">
+            <option value="">Selecione…</option>
+            <option>Sim, a primeira</option>
+            <option>Não, já tenho outras</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label class="lbl" for="ideia">Descreva sua ideia <span class="req">*</span></label>
+          <textarea id="ideia" placeholder="Ex.: uma rosa com uma borboleta pousada, só em preto, com sombras leves…" required></textarea>
+          <span class="hint">Se tiver referências, pode mandar as imagens na conversa do WhatsApp junto com a ficha.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 SAÚDE -->
+    <section id="sec-saude">
+      <div class="sec-head">
+        <div class="sec-num">3</div>
+        <div><h2>Sua saúde</h2><p>Responda com sinceridade — isso é pra sua segurança durante e depois da sessão.</p></div>
+      </div>
+      <div id="healthList"></div>
+      <div class="grid" style="margin-top:16px">
+        <div class="field full">
+          <label class="lbl" for="medicamentos">Medicamentos que você usa atualmente</label>
+          <textarea id="medicamentos" style="min-height:64px" placeholder="Ex.: losartana 50mg, anticoncepcional… Se não usa nenhum, escreva “nenhum”."></textarea>
+        </div>
+        <div class="field full">
+          <label class="lbl" for="alergias">Alergias que você conhece</label>
+          <textarea id="alergias" style="min-height:64px" placeholder="Ex.: alergia a dipirona e a látex… Se não tem, escreva “nenhuma”."></textarea>
+        </div>
+        <div class="field full">
+          <label class="lbl" for="obsSaude">Algo mais sobre sua saúde que o tatuador deva saber?</label>
+          <textarea id="obsSaude" style="min-height:64px" placeholder="Opcional"></textarea>
+        </div>
+      </div>
+      <div class="alert-box alert-warn" id="saudeAlert"></div>
+    </section>
+
+    <!-- 4 CONSENTIMENTO -->
+    <section id="sec-termo">
+      <div class="sec-head">
+        <div class="sec-num">4</div>
+        <div><h2>Consentimento e assinatura</h2><p>Leia e marque os 3 primeiros itens pra confirmar. O item da foto é opcional.</p></div>
+      </div>
+      <div class="consent-list">
+        <label class="consent-item"><input type="checkbox" class="consent" value="Declaro que as informações de saúde acima são verdadeiras e completas."><span><b>Informações verdadeiras.</b> Declaro que tudo o que respondi nesta ficha é verdade e que não omiti nenhuma condição de saúde.</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent" value="Estou ciente dos riscos e dos cuidados pós-tatuagem."><span><b>Riscos e cuidados.</b> Estou ciente de que tatuagem envolve riscos (dor, sangramento leve, infecção se os cuidados não forem seguidos) e me comprometo a seguir as orientações de cicatrização.</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent" value="Não estou sob efeito de álcool ou drogas."><span><b>Condições no dia.</b> Confirmo que não farei a sessão sob efeito de álcool ou drogas e que me alimentarei e dormirei bem antes.</span></label>
+        <label class="consent-item"><input type="checkbox" class="consent-optional" id="fotoConsent" value="Autorizo o registro em foto da tatuagem para portfólio."><span><b>Foto do trabalho (opcional).</b> Autorizo fotografar a tatuagem pronta para portfólio do estúdio. Se não marcar, entendo que você prefere não autorizar.</span></label>
+      </div>
+      <div class="error-msg" id="consentError">Marque os 3 itens obrigatórios de consentimento pra continuar (o da foto é opcional).</div>
+      <div class="grid" style="margin-top:16px">
+        <div class="field full">
+          <label class="lbl" for="assinatura">Assinatura — digite seu nome completo <span class="req">*</span></label>
+          <input type="text" id="assinatura" placeholder="Seu nome completo, igual ao do documento" required>
+          <span class="sig-note">Ao enviar esta ficha pelo WhatsApp, você confirma que leu, concordou e assinou digitalmente nesta data.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="error-msg" id="formError" style="margin-top:16px"></div>
+  </form>
+
+  <!-- RESULTADO -->
+  <section id="result" aria-live="polite">
+    <div class="result-hero">
+      <div class="check">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--wa)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>Ficha pronta! 🎉</h2>
+      <p>Agora é só tocar no botão verde: o WhatsApp abre com sua ficha já escrita. Confira e aperte <b>enviar</b> na conversa com o Biin.</p>
+    </div>
+    <div class="summary-box" id="summaryBox"></div>
+    <div class="result-actions">
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.29A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        Enviar pelo WhatsApp
+      </a>
+      <button type="button" class="btn btn-ghost" id="copyBtn">📋 Copiar a ficha (texto)</button>
+      <span class="copied" id="copiedMsg">✓ Ficha copiada! É só colar na conversa.</span>
+      <button type="button" class="btn btn-ghost" id="editBtn">✏️ Voltar e corrigir algo</button>
+    </div>
+  </section>
+
+  <footer>Ficha de anamnese para tatuagem · Preenchida e enviada pelo próprio cliente.<br>Em caso de qualquer sintoma ou dúvida após a sessão, procure o tatuador ou um serviço de saúde.</footer>
+</div>
+
+<div class="bottombar" id="bottombar">
+  <div class="bottombar-inner">
+    <span class="small">No final, a ficha vai como mensagem de WhatsApp — nada fica salvo aqui no site.</span>
+    <button type="button" class="btn btn-primary" id="submitBtn">Revisar e enviar →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var healthQuestions = [
+    {id:'diabetes', label:'Você tem diabetes?', detail:'Detalhe (tipo, controlada?):'},
+    {id:'pressao', label:'Tem pressão alta ou baixa?', detail:'Detalhe:'},
+    {id:'cardiaco', label:'Tem algum problema cardíaco?', detail:'Detalhe:'},
+    {id:'epilepsia', label:'Tem epilepsia ou já teve convulsões?', detail:'Detalhe:'},
+    {id:'transmissivel', label:'Tem hepatite, HIV ou outra doença transmissível pelo sangue?', detail:'Detalhe (se quiser compartilhar):'},
+    {id:'alergia', label:'Tem alergia a látex, tintas, metais, cosméticos ou medicamentos?', detail:'Alergia a quê?'},
+    {id:'queloide', label:'Tem tendência a queloide ou cicatrização difícil?', detail:'Detalhe:'},
+    {id:'pele', label:'Tem problema de pele no local da tatuagem?', sub:'Psoríase, eczema, dermatite, manchas ou feridas', detail:'Detalhe:'},
+    {id:'anticoagulante', label:'Usa anticoagulante ou remédio que “afina o sangue”?', sub:'Ex.: AAS, varfarina, rivaroxabana', detail:'Qual medicamento?'},
+    {id:'imuno', label:'Está com a imunidade baixa ou em tratamento que afeta a imunidade?', sub:'Quimioterapia, corticoides, doenças autoimunes em tratamento', detail:'Detalhe:'},
+    {id:'gravida', label:'Está grávida ou amamentando?', detail:'Detalhe:'},
+    {id:'cirurgia', label:'Fez cirurgia, doou sangue ou teve febre/infecção nos últimos 30 dias?', detail:'Detalhe:'}
+  ];
+
+  var list = document.getElementById('healthList');
+  healthQuestions.forEach(function(q){
+    var div = document.createElement('div');
+    div.className = 'health-q';
+    div.innerHTML =
+      '<div class="health-q-top"><p>'+q.label+(q.sub?'<small>'+q.sub+'</small>':'')+'</p>'+
+      '<div class="seg" role="radiogroup" aria-label="'+q.label+'">'+
+        '<label class="sim"><input type="radio" name="h_'+q.id+'" value="Sim"><span>Sim</span></label>'+
+        '<label><input type="radio" name="h_'+q.id+'" value="Não"><span>Não</span></label>'+
+      '</div></div>'+
+      '<div class="detail" id="detail_'+q.id+'"><label class="lbl" for="hd_'+q.id+'">'+q.detail+'</label>'+
+      '<input type="text" id="hd_'+q.id+'" placeholder="Escreva aqui…"></div>';
+    list.appendChild(div);
+  });
+
+  function $(id){ return document.getElementById(id); }
+  function val(id){ var el=$(id); return el ? el.value.trim() : ''; }
+
+  // Detalhe condicional + alerta de saúde
+  document.querySelectorAll('#healthList input[type=radio]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var id = this.name.replace('h_','');
+      var d = $('detail_'+id);
+      if(d){ d.classList.toggle('show', this.checked && this.value==='Sim'); }
+      updateHealthAlert(); updateProgress();
+    });
+  });
+  function selectedHealth(){
+    var out=[];
+    healthQuestions.forEach(function(q){
+      var sel = document.querySelector('input[name="h_'+q.id+'"]:checked');
+      if(sel){ out.push({q:q, v:sel.value, detail: val('hd_'+q.id)}); }
+    });
+    return out;
+  }
+  function updateHealthAlert(){
+    var sims = selectedHealth().filter(function(x){return x.v==='Sim';});
+    var box = $('saudeAlert');
+    if(sims.length){
+      box.className='alert-box alert-warn show';
+      box.innerHTML='⚠️ <b>Atenção:</b> você marcou “Sim” em '+sims.length+' '+(sims.length===1?'item':'itens')+' de saúde. O tatuador vai avaliar sua ficha antes de confirmar a sessão — em alguns casos, pode ser necessário adiar ou pedir liberação médica.';
+    } else {
+      box.className='alert-box'; box.innerHTML='';
+    }
+  }
+
+  // Data de nascimento em dd/mm/aaaa: máscara + idade
+  function parseBRDate(v){
+    var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v||'');
+    if(!m) return null;
+    var d=new Date(+m[3], +m[2]-1, +m[1]);
+    if(d.getFullYear()!=+m[3]||d.getMonth()!=+m[2]-1||d.getDate()!=+m[1]) return null;
+    return d;
+  }
+  $('nascimento').addEventListener('input', function(){
+    var digits=this.value.replace(/\D/g,'').slice(0,8);
+    var out=digits;
+    if(digits.length>4) out=digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4);
+    else if(digits.length>2) out=digits.slice(0,2)+'/'+digits.slice(2);
+    this.value=out;
+    var hint=$('idadeHint'); var alert=$('menorAlert');
+    var birth=parseBRDate(out);
+    if(!birth){ hint.textContent=''; alert.classList.remove('show'); return; }
+    var now=new Date();
+    var age=now.getFullYear()-birth.getFullYear();
+    var mm=now.getMonth()-birth.getMonth();
+    if(mm<0||(mm===0&&now.getDate()<birth.getDate())) age--;
+    if(age>=0 && age<120){ hint.textContent=age+' anos'; } else hint.textContent='';
+    alert.classList.toggle('show', age>=0 && age<18);
+    updateProgress();
+  });
+
+  // Progresso
+  function updateProgress(){
+    var total=0, done=0;
+    ['nome','nascimento','telefone','local','ideia','assinatura'].forEach(function(id){
+      total++; if(val(id)) done++;
+    });
+    total += healthQuestions.length;
+    done += selectedHealth().length;
+    total += 3;
+    done += document.querySelectorAll('.consent:checked').length;
+    var pct = total? Math.round(done/total*100):0;
+    $('barFill').style.width = pct+'%';
+    $('pct').textContent = pct+'%';
+  }
+  document.getElementById('form').addEventListener('input', updateProgress);
+  document.getElementById('form').addEventListener('change', updateProgress);
+
+  // Data já digitada em dd/mm/aaaa
+  function fmtDate(v){ return v||''; }
+
+  // Validação + gerar resumo
+  $('submitBtn').addEventListener('click', function(){
+    var errors=[];
+    document.querySelectorAll('.invalid').forEach(function(e){e.classList.remove('invalid');});
+    $('consentError').classList.remove('show');
+
+    [['nome','Seu nome completo'],['telefone','Seu WhatsApp'],['local','O local da tatuagem'],['ideia','A descrição da sua ideia'],['assinatura','Sua assinatura (nome completo)']].forEach(function(pair){
+      if(!val(pair[0])){ errors.push(pair[1]); $(pair[0]).classList.add('invalid'); }
+    });
+    if(!parseBRDate(val('nascimento'))){ errors.push('Sua data de nascimento (dd/mm/aaaa)'); $('nascimento').classList.add('invalid'); }
+    var unanswered = healthQuestions.filter(function(q){ return !document.querySelector('input[name="h_'+q.id+'"]:checked'); });
+    if(unanswered.length) errors.push('Responder todas as perguntas de saúde ('+unanswered.length+' faltando)');
+    var consents = document.querySelectorAll('.consent:checked');
+    if(consents.length<3){ $('consentError').classList.add('show'); errors.push('Marcar os 3 itens obrigatórios de consentimento'); }
+
+    var fe=$('formError');
+    if(errors.length){
+      fe.textContent='Falta completar: '+errors.join(' · ')+'.';
+      fe.classList.add('show');
+      var firstInvalid=document.querySelector('.invalid') || (unanswered.length? $('sec-saude') : $('sec-termo'));
+      firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    fe.classList.remove('show'); fe.textContent='';
+
+    // Monta resumo
+    var lines=[];
+    lines.push('🖋️ *FICHA DE ANAMNESE — TATUAGEM*');
+    lines.push('Preenchida em: '+new Date().toLocaleDateString('pt-BR')+' às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+    lines.push('');
+    lines.push('*1) DADOS PESSOAIS*');
+    lines.push('Nome: '+val('nome'));
+    lines.push('Nascimento: '+fmtDate(val('nascimento'))+($('idadeHint').textContent?' ('+$('idadeHint').textContent+')':''));
+    lines.push('WhatsApp: '+val('telefone'));
+    if(val('email')) lines.push('E-mail: '+val('email'));
+    if(val('instagram')) lines.push('Instagram: '+val('instagram'));
+    if(val('endereco')) lines.push('Cidade/bairro: '+val('endereco'));
+    if(val('emergencia')) lines.push('Emergência: '+val('emergencia'));
+    lines.push('');
+    lines.push('*2) TATUAGEM*');
+    lines.push('Local: '+val('local'));
+    if(val('tamanho')) lines.push('Tamanho: '+val('tamanho'));
+    if(val('estilo')) lines.push('Estilo: '+val('estilo'));
+    if(val('primeira')) lines.push('Primeira tatuagem: '+val('primeira'));
+    lines.push('Ideia: '+val('ideia'));
+    lines.push('');
+    lines.push('*3) SAÚDE*');
+    selectedHealth().forEach(function(x){
+      lines.push('• '+x.q.label+' *'+x.v+'*'+(x.v==='Sim'&&x.detail?' — '+x.detail:''));
+    });
+    lines.push('Medicamentos: '+(val('medicamentos')||'não informado'));
+    lines.push('Alergias: '+(val('alergias')||'não informado'));
+    if(val('obsSaude')) lines.push('Obs. de saúde: '+val('obsSaude'));
+    var sims=selectedHealth().filter(function(x){return x.v==='Sim';});
+    if(sims.length) lines.push('⚠️ *Pontos de atenção: '+sims.length+'*');
+    lines.push('');
+    lines.push('*4) CONSENTIMENTO*');
+    consents.forEach(function(c){ lines.push('✓ '+c.value); });
+    lines.push(($('fotoConsent').checked?'✓ ':'✗ Não ')+'autorizo foto da tatuagem para portfólio.');
+    lines.push('');
+    lines.push('Assinatura: '+val('assinatura'));
+    lines.push('Data: '+new Date().toLocaleDateString('pt-BR'));
+
+    var text=lines.join('\n');
+    $('summaryBox').textContent=text;
+    $('waBtn').href='https://wa.me/?text='+encodeURIComponent(text);
+    window._summaryText=text;
+
+    $('result').classList.add('show');
+    $('bottombar').style.display='none';
+    $('result').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  $('copyBtn').addEventListener('click', function(){
+    var t=window._summaryText||'';
+    function done(){ $('copiedMsg').classList.add('show'); setTimeout(function(){$('copiedMsg').classList.remove('show');},3500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand('copy'); done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  $('editBtn').addEventListener('click', function(){
+    $('result').classList.remove('show');
+    $('bottombar').style.display='';
+    $('sec-dados').scrollIntoView({behavior:'smooth'});
+  });
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
